@@ -16,10 +16,11 @@ public class CalculRestApi {
         CalculFrais montantService = new CalculFrais();
         try {
             double result = montantService.montant(total);
-            return Response.ok("{\"montant\": " + result + "}").build();
+            return Response.ok("{\"montant\": " + result + ", \"total\": " + total + "}").build();
         } catch (MonException e) {
             return Response.status(Response.Status.BAD_REQUEST).entity("{\"error\": \"" + e.getMessage() + "\"}")
                     .build();
         }
     }
+    
 }
