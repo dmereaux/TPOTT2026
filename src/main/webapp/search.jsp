@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Search Results</title>
+    <title>Resultats de Recherche</title>
     <style>
         table {
             width: 100%;
@@ -16,7 +16,7 @@
     </style>
 </head>
 <body>
-<h2>Search Results for "<%= request.getParameter("query") %>"</h2>
+<h2>Resultats pour "<%= request.getParameter("query") %>"</h2>
 
 <%@ page import="java.util.List" %>
 <%@ page import="org.example.Clothing" %>

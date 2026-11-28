@@ -47,7 +47,7 @@
 
 </head>
 <body>
-<h1>Popular Clothes</h1>
+<h1>Site pour les tests</h1>
 <!-- Display popular clothes here -->
 <h2>Recherchez un item</h2>
 <div id="Recherche">

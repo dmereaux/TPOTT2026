@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Résultat</title>
+    <title>Resultat</title>
     <link rel="stylesheet" type="text/css" href="styles.css">
 	<style>
 	        body {
@@ -48,7 +48,7 @@
 	    </style>
 </head>
 <body>
-    <h2>Résultats de la recherche</h2>
+    <h2>Resultats de la recherche</h2>
     <%@ page import="org.example.Clothing" %>
     <%@ page import="java.util.List" %>
 
