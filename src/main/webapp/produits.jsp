@@ -79,7 +79,7 @@
         <% } %>
 
     </table>
-	<p id="nb">Nombre de résultats: <%= allClothes != null ? allClothes.size() : 0 %> items</p>
+	<p id="nb">Nombre de resultats: <%= allClothes != null ? allClothes.size() : 0 %> items</p>
     <button type="button" onclick="calculateTotal()" id="button">Calculer</button>
     <p id="totalPrice">Total: 0</p>
 

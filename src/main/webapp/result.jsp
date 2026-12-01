@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <html lang= »fr »>
 	<head>
 		<meta charset= »UTF-8″>
@@ -67,7 +68,7 @@
 	    <% } %>
 
 	</table>
-	<p id="nb">Nombre de résultats: <%= searchedClothes != null ? searchedClothes.size() : 0 %> items</p>
+	<p id="nb">Nombre de resultats: <%= searchedClothes != null ? searchedClothes.size() : 0 %> items</p>
 
 </body>
 </html>
