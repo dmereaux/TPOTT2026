@@ -16,7 +16,7 @@
     </style>
 </head>
 <body>
-<h2>Resultats pour "<%= request.getParameter("query") %>"</h2>
+<h2 id="pour">Resultats pour "<%= request.getParameter("query") %>"</h2>
 
 <%@ page import="java.util.List" %>
 <%@ page import="org.example.Clothing" %>

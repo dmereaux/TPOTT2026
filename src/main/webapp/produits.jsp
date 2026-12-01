@@ -48,7 +48,7 @@
 	    </style>
 </head>
 <body>
-    <h2>Resultats de la recherche</h2>
+    <h2 id="liste">Liste des produits</h2>
     <%@ page import="org.example.Clothing" %>
     <%@ page import="java.util.List" %>
 
@@ -74,13 +74,13 @@
             <% } %>
         <% } else { %>
             <tr>
-                <td colspan="5">No results found.</td>
+                <td colspan="5">Pas de produit.</td>
             </tr>
         <% } %>
 
     </table>
-    <button type="button" onclick="calculateTotal()">Calculer</button>
-    <p id="totalPrice">Total Price: 0</p>
+    <button type="button" onclick="calculateTotal()" id="button">Calculer</button>
+    <p id="totalPrice">Total: 0</p>
 
     <script>
         function calculateTotal() {

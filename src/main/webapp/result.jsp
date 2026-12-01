@@ -36,7 +36,7 @@
 		</style>
 	</head>
 <body>
-    <h2>Liste des produits</h2>
+    <h2 id="result">Resultat de la recherche</h2>
     <%@ page import="org.example.Clothing" %>
 	<%@ page import="java.util.List" %>
 	
@@ -62,7 +62,7 @@
 	        <% } %>
 	    <% } else { %>
 	        <tr>
-	            <td colspan="4">No results found.</td>
+	            <td colspan="4">Pas de resultat.</td>
 	        </tr>
 	    <% } %>
 
