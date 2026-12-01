@@ -36,7 +36,7 @@
 		</style>
 	</head>
 <body>
-    <h2>Resultats de la recherche</h2>
+    <h2>Liste des produits</h2>
     <%@ page import="org.example.Clothing" %>
 	<%@ page import="java.util.List" %>
 	
