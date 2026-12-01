@@ -67,6 +67,7 @@
 	    <% } %>
 
 	</table>
+	<p id="nb">Nombre de résultats: <%= searchedClothes != null ? searchedClothes.size() : 0 %> items</p>
 
 </body>
 </html>
