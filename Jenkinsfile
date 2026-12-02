@@ -43,7 +43,7 @@ pipeline {
             steps {
                 // Get some code from a GitHub repository
                sh 'docker run -d -p 8080:8080 --name tpottc tpott'
-               echo "totou"
+
            }
         }
         stage('Lancement des tests web') {
@@ -110,8 +110,8 @@ pipeline {
         always {
 
                 // Clean up
-                echo "delete docker image"
-                sh 'docker stop tpottc && docker rm tpottc'
+                echo "delete docker container"
+                sh returnStatus: true, script:'docker stop tpottc && docker rm tpottc'
          }
 
     }
