@@ -81,7 +81,7 @@ pipeline {
         }
         stage('Launch IHM test') {
             steps {
-                sh returnStatus: true, script: 'robot -d ./results/web ./test/TPComplet.robot'
+                sh returnStatus: true, script: 'robot -o web.xml  ./test/TPComplet.robot'
             }
             post {
 
@@ -89,20 +89,21 @@ pipeline {
                 // failed, record the test results and archive the jar file.
                 always {
                     echo "ok"
-                    robot archiveDirName: 'robot-plugin', outputPath: './results/web', overwriteXAxisLabel: '', passThreshold: 95.0, unstableThreshold: 90.0
+                    robot archiveDirName: 'robot-plugin', outputPath: '.', overwriteXAxisLabel: '', passThreshold: 95.0, unstableThreshold: 90.0
                 }                
             }
         }
         stage('Launch API test') {
             steps {
-                sh returnStatus: true, script: 'robot -d ./results/api ./test/rest.robot'
+                sh returnStatus: true, script: 'robot -o api.xml ./test/rest.robot'
+                sh returnStatus: true, script: 'rebot web.xml api.xml'
             }
             post {
                 // If Maven was able to run the tests, even if some of the test
                 // failed, record the test results and archive the jar file.
                 always {
                     echo "ok"
-                    robot archiveDirName: 'robot-plugin', outputPath: './results/api', overwriteXAxisLabel: '', passThreshold: 95.0, unstableThreshold: 90.0
+                    robot archiveDirName: 'robot-plugin', outputPath: '.', overwriteXAxisLabel: '', passThreshold: 95.0, unstableThreshold: 90.0
                 }                
             }
         }
