@@ -83,15 +83,7 @@ pipeline {
             steps {
                 sh returnStatus: true, script: 'robot -o web.xml  ./test/TPComplet.robot'
             }
-            post {
 
-                // If Maven was able to run the tests, even if some of the test
-                // failed, record the test results and archive the jar file.
-                always {
-                    echo "ok"
-                    robot archiveDirName: 'robot-plugin', outputPath: '.', overwriteXAxisLabel: '', passThreshold: 95.0, unstableThreshold: 90.0
-                }                
-            }
         }
         stage('Launch API test') {
             steps {
@@ -102,7 +94,7 @@ pipeline {
                 // If Maven was able to run the tests, even if some of the test
                 // failed, record the test results and archive the jar file.
                 always {
-                    echo "ok"
+
                     robot archiveDirName: 'robot-plugin', outputPath: '.', overwriteXAxisLabel: '', passThreshold: 95.0, unstableThreshold: 90.0
                 }                
             }
