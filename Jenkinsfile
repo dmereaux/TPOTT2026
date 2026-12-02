@@ -88,7 +88,7 @@ pipeline {
         stage('Launch API test') {
             steps {
                 sh returnStatus: true, script: 'robot -o api.xml ./test/rest.robot'
-                sh returnStatus: true, script: 'rebot web.xml api.xml'
+                sh returnStatus: true, script: 'rebot -o output.xml web.xml api.xml'
             }
             post {
                 // If Maven was able to run the tests, even if some of the test
