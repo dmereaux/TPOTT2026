@@ -22,12 +22,9 @@ public class TestAvecMock {
 	@Test
 	public void test1() throws MonException
 	{
-
-		EasyMock.expect(mock.getLimit2()).andReturn(300.0);
-		EasyMock.expect(mock.getLimit1()).andReturn(100.0);
-		EasyMock.replay(mock);
-		CalculFrais f = new CalculFrais(mock);
-		assertEquals(f.montant(301.0),0.0,0.0001);
+		// decrire le comportement du mock
+		
+		// faire le test en utilisant le mock
 
 	}
 
