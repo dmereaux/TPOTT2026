@@ -73,14 +73,14 @@ pipeline {
         }
         stage('Launch IHM test') {
             steps {
-                bat returnStatus: true, script: 'robot -o web.xml  ./test/TPComplet.robot'
+                bat returnStatus: true, script: 'python -m robot -o web.xml  ./test/TPComplet.robot'
             }
 
         }
         stage('Launch API test') {
             steps {
-                bat returnStatus: true, script: 'robot -o api.xml ./test/rest.robot'
-                bat returnStatus: true, script: 'rebot -o output.xml web.xml api.xml'
+                bat returnStatus: true, script: 'python -m robot -o api.xml ./test/rest.robot'
+                bat returnStatus: true, script: 'python -m rebot -o output.xml web.xml api.xml'
             }
             post {
                 // If Maven was able to run the tests, even if some of the test
