@@ -53,7 +53,7 @@ pipeline {
             post {
                 // If Maven was able to run the tests, even if some of the test
                 // failed, record the test results and archive the jar file.
-                success {
+                always {
                     junit '**/target/surefire-reports/TEST-*.xml'
                 }
             }
@@ -81,7 +81,7 @@ pipeline {
         stage('Launch API test') {
             steps {
                 bat returnStatus: true, script: 'python -m robot -o api.xml ./test/rest.robot'
-                bat returnStatus: true, script: 'python -m rebot -o output.xml web.xml api.xml'
+                bat returnStatus: true, script: 'rebot -o output.xml web.xml api.xml'
             }
             post {
                 // If Maven was able to run the tests, even if some of the test
