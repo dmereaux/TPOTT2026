@@ -1,8 +1,6 @@
 pipeline {
     agent any
- <!--  environment {
-    scannerHome = tool name: 'monSonarCube', type: 'hudson.plugins.sonar.SonarRunnerInstallation';
-  } -->
+
     stages {
         stage('Build') {
             steps {
@@ -25,13 +23,7 @@ pipeline {
                 }
             }
         }
-<!--        stage('sonar'){
-            steps {
-                withSonarQubeEnv('monSonar') { 
-                    bat "${scannerHome}/bin/sonar-scanner"
-                    }           
-                }
-        } -->
+
         stage('deploy on docker test env') {
             steps {
                 // Get some code from a GitHub repository
