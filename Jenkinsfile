@@ -63,10 +63,11 @@ pipeline {
                 // Get some code from a GitHub repository
                 git branch: 'main', url: 'https://github.com/dmereaux/TPOTTROBOT.git'
 
-                bat '''python -m venv .venv &
-                .venv\\Scripts\\activate.bat &
-                pip install robotframework &
-                pip install robotframework-seleniumlibrary &
+                bat '''python -m venv .venv 
+                .venv\\Scripts\\activate.bat'''
+                
+                bat '''pip install robotframework 
+                pip install robotframework-seleniumlibrary 
                 pip install robotframework-requests'''
   
             }
