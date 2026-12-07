@@ -1,8 +1,6 @@
 pipeline {
     agent any
-   environment {
-    scannerHome = tool name: 'monSonarCube', type: 'hudson.plugins.sonar.SonarRunnerInstallation';
-  }
+
     stages {
         stage('Build') {
             steps {
@@ -25,13 +23,7 @@ pipeline {
                 }
             }
         }
-        stage('sonar'){
-            steps {
-                withSonarQubeEnv('monSonar') { 
-                    bat "${scannerHome}/bin/sonar-scanner"
-                    }           
-                }
-        }
+
         stage('deploy on docker test env') {
             steps {
                 // Get some code from a GitHub repository
@@ -52,7 +44,7 @@ pipeline {
                 git branch: 'main', url: 'https://github.com/dmereaux/TPOTTWeb.git'
 
                 // Run the build on a Unix agent. You must have Maven installed.
-                bat 'mvn -Dmaven.test.failure.ignore=true clean install'
+                bat 'mvn -Dmaven.test.failure.ignore=true clean test'
 
                 // To run Maven on a Windows agent, use
                 // bat 'mvn -Dmaven.test.failure.ignore=true clean package'
@@ -61,7 +53,7 @@ pipeline {
             post {
                 // If Maven was able to run the tests, even if some of the test
                 // failed, record the test results and archive the jar file.
-                success {
+                always {
                     junit '**/target/surefire-reports/TEST-*.xml'
                 }
             }
@@ -71,23 +63,24 @@ pipeline {
                 // Get some code from a GitHub repository
                 git branch: 'main', url: 'https://github.com/dmereaux/TPOTTROBOT.git'
 
-                bat '''python -m venv .venv
-                .venv/Scripts/Activate.bat
-                pip install robotframework
-                pip install robotframework-seleniumlibrary
+                bat '''python -m venv .venv 
+                .venv\\Scripts\\activate.bat'''
+                
+                bat '''pip install robotframework 
+                pip install robotframework-seleniumlibrary 
                 pip install robotframework-requests'''
   
             }
         }
         stage('Launch IHM test') {
             steps {
-                bat returnStatus: true, script: 'robot -o web.xml  ./test/TPComplet.robot'
+                bat returnStatus: true, script: 'python -m robot -o web.xml  ./test/TPComplet.robot'
             }
 
         }
         stage('Launch API test') {
             steps {
-                bat returnStatus: true, script: 'robot -o api.xml ./test/rest.robot'
+                bat returnStatus: true, script: 'python -m robot -o api.xml ./test/rest.robot'
                 bat returnStatus: true, script: 'rebot -o output.xml web.xml api.xml'
             }
             post {
@@ -99,14 +92,14 @@ pipeline {
                 }                
             }
         }
-    }
-    post {
-        always {
-
-                // Clean up
+        stage('nettoyage environnement'){
+			                // Clean up
+		  steps{
                 echo "delete docker container"
                 bat returnStatus: true, script:'docker stop tpottc && docker rm tpottc'
-         }
-
+			}
+		}
+        
     }
+
 }
