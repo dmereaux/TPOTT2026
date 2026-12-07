@@ -91,6 +91,14 @@ pipeline {
                 }                
             }
         }
+        stage('nettoyage environnement'){
+			                // Clean up
+		  steps{
+                echo "delete docker container"
+                bat returnStatus: true, script:'docker stop tpottc && docker rm tpottc'
+			}
+		}
+        
     }
 
 }
