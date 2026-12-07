@@ -44,7 +44,7 @@ pipeline {
                 git branch: 'main', url: 'https://github.com/dmereaux/TPOTTWeb.git'
 
                 // Run the build on a Unix agent. You must have Maven installed.
-                bat 'mvn -Dmaven.test.failure.ignore=true clean install'
+                bat 'mvn -Dmaven.test.failure.ignore=true clean test'
 
                 // To run Maven on a Windows agent, use
                 // bat 'mvn -Dmaven.test.failure.ignore=true clean package'
